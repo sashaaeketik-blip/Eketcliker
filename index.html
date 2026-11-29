@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Eket Clicker">
-<title>Eket Clicker</title>
+<title>Eket Clicker — Graphics Upgrade</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1211;color:#e5eee9;font-family:Georgia,serif}
@@ -207,6 +207,232 @@ h1{margin:0;color:#e0eadf;font-size:22px;letter-spacing:4px;font-weight:normal;t
  .map-village{font-size:8px;padding:6px 5px}
 }
 @media(min-width:700px){.game{max-width:600px;left:50%;transform:translateX(-50%)}}
+</style>
+<style>
+
+/* === EKET CLICKER: GRAPHICS UPGRADE === */
+:root {
+  color-scheme: dark;
+  --gold-light: #f3dfa9;
+  --gold: #d7b66f;
+  --deep-green: #0a1711;
+  --panel-glass: rgba(9, 22, 16, .91);
+}
+html, body {
+  background: #07110d;
+}
+.arena {
+  background:
+    radial-gradient(ellipse at 50% 65%, rgba(86, 126, 67, .20), transparent 54%),
+    linear-gradient(180deg, #172b20 0%, #0c1711 100%);
+}
+.arena > img.background {
+  filter: brightness(.91) saturate(1.12) contrast(1.08);
+  transform: scale(1.035);
+  transition: filter .35s ease;
+}
+.arena:before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 28%, rgba(4, 12, 8, .26) 100%),
+    radial-gradient(ellipse at 15% 28%, rgba(208, 197, 130, .10), transparent 32%),
+    radial-gradient(ellipse at 85% 22%, rgba(120, 171, 114, .09), transparent 34%);
+  mix-blend-mode: screen;
+}
+.arena:after {
+  background:
+    linear-gradient(180deg, rgba(5, 13, 8, .30), transparent 25%),
+    linear-gradient(0deg, rgba(4, 12, 8, .94), transparent 46%),
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, .30) 100%);
+}
+/* The menu button was inside a header hidden by the old stylesheet. */
+header {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+header h1, header .subtitle {
+  display: none !important;
+}
+.menu-button {
+  display: grid !important;
+  place-items: center;
+  pointer-events: auto;
+  border-color: rgba(230, 202, 132, .72);
+  background: linear-gradient(145deg, rgba(35, 54, 41, .96), rgba(8, 20, 14, .96));
+  box-shadow: 0 5px 18px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.12);
+  transition: transform .18s ease, filter .18s ease;
+}
+.menu-button:active {
+  transform: scale(.94);
+  filter: brightness(1.25);
+}
+.player-health, .enemy {
+  border-color: rgba(225, 203, 148, .48);
+  background: linear-gradient(145deg, rgba(16, 34, 24, .96), rgba(6, 15, 11, .92));
+  box-shadow: 0 7px 22px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.08);
+}
+.health-title, .enemy b {
+  letter-spacing: .55px;
+  text-shadow: 0 1px 5px #000;
+}
+.player-bar, .bar {
+  height: 9px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.45);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.5);
+}
+.player-bar span {
+  background: linear-gradient(90deg, #277b48, #67c77b, #b2e08a);
+  box-shadow: 0 0 10px rgba(91, 214, 119, .35);
+}
+.bar span {
+  background: linear-gradient(90deg, #84352f, #ce6250, #f3a06f);
+  box-shadow: 0 0 10px rgba(231, 105, 78, .35);
+}
+.hero {
+  filter: drop-shadow(0 12px 12px rgba(0,0,0,.25));
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 1%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(199, 190, 111, .24), transparent 70%);
+  filter: blur(7px);
+}
+.hero-idle {
+  filter: drop-shadow(0 9px 8px rgba(0,0,0,.75)) drop-shadow(0 0 13px rgba(211, 190, 123, .16));
+}
+.monster {
+  filter: drop-shadow(0 9px 8px rgba(0,0,0,.8)) drop-shadow(0 0 11px rgba(109, 186, 98, .16));
+  transition: filter .2s ease;
+}
+.monster:active {
+  filter: brightness(1.18) drop-shadow(0 9px 8px rgba(0,0,0,.8));
+}
+.bottom-nav {
+  border-color: rgba(226, 198, 129, .68);
+  background: linear-gradient(145deg, rgba(19, 39, 27, .97), rgba(5, 15, 10, .98));
+  box-shadow: 0 9px 28px rgba(0,0,0,.58), inset 0 1px rgba(255,255,255,.10);
+}
+.nav-button {
+  border-color: rgba(214, 185, 116, .42);
+  background: linear-gradient(155deg, #304a35, #12251a 78%);
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 3px 8px rgba(0,0,0,.25);
+  text-shadow: 0 1px 3px #000;
+  transition: transform .15s ease, filter .15s ease, border-color .15s ease;
+}
+.nav-button:active {
+  transform: translateY(1px) scale(.97);
+  filter: brightness(1.25);
+  border-color: var(--gold-light);
+}
+.panel {
+  background: rgba(2, 8, 5, .76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.panel-card, .item-detail-card, .menu-card, .village-card {
+  border-color: rgba(226, 198, 129, .72);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(126, 151, 91, .16), transparent 58%),
+    linear-gradient(145deg, #1a3023, #08140e 78%);
+  box-shadow: 0 18px 55px rgba(0,0,0,.72), inset 0 1px rgba(255,255,255,.08);
+}
+.panel-title, .menu-heading, .village-heading {
+  color: #f0dfb3;
+  text-shadow: 0 2px 10px rgba(0,0,0,.65), 0 0 18px rgba(215,182,111,.15);
+}
+.stat-row {
+  border-bottom-color: rgba(230, 220, 187, .13);
+}
+.stat-row button, .close-button, .menu-close {
+  background: linear-gradient(135deg, #8b6334, #d6b66f 55%, #9a713b);
+  border-color: #f0d99d;
+  box-shadow: inset 0 1px rgba(255,255,255,.28), 0 3px 8px rgba(0,0,0,.25);
+}
+.inventory-slot {
+  background: linear-gradient(145deg, #20382a, #08140e);
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 3px 9px rgba(0,0,0,.22);
+}
+.inventory-slot.filled {
+  background: radial-gradient(circle at 50% 35%, rgba(145, 164, 107, .16), transparent 65%), linear-gradient(145deg, #20382a, #08140e);
+}
+.auth-screen:before {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(111, 155, 102, .16), transparent 48%),
+    linear-gradient(145deg, #10251d, #07110f);
+}
+.auth-card {
+  border-color: rgba(228, 204, 148, .46);
+  background: rgba(7, 17, 15, .55);
+  box-shadow: 0 18px 55px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.11);
+}
+.auth-main-button {
+  background: linear-gradient(135deg, #8d6333, #e0c17a 52%, #936b37);
+  box-shadow: inset 0 1px rgba(255,255,255,.32), 0 7px 20px rgba(0,0,0,.38);
+}
+/* Village scene: original forest backdrop is replaced by a custom medieval hamlet illustration. */
+.village-panel {
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(4, 12, 8, .20), rgba(4, 12, 8, .72)),
+    url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23172b27%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23344b38%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22stone%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238d8a76%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23454d40%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22roof%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2379578c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23392b50%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22glow%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f8d78a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a55d32%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23sky%29%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22850%22%20cy%3D%22170%22%20r%3D%22115%22%20fill%3D%22%23e8d39b%22%20opacity%3D%22.12%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M0%20430L180%20255%20330%20410%20515%20220%20700%20430%20885%20275%201080%20430%201200%20330V800H0Z%22%20fill%3D%22%231b3028%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M0%20520Q250%20420%20480%20500T900%20480T1200%20500V800H0Z%22%20fill%3D%22%23243d2d%22%2F%3E%0A%20%20%3Cg%20opacity%3D%22.9%22%20fill%3D%22%2313261d%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M45%20540l60-180%2060%20180zM95%20600l75-220%2075%20220zM1010%20575l70-210%2070%20210zM1090%20620l65-190%2065%20190z%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C%21--%20Left%20timber-and-stone%20cottage%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2895%20330%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%20160L150%2035%20300%20160V390H0Z%22%20fill%3D%22url%28%23stone%29%22%20stroke%3D%22%23d7bd80%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M-25%20168L150%205%20325%20168L292%20190%20150%2062%208%20190Z%22%20fill%3D%22url%28%23roof%29%22%20stroke%3D%22%23b99a69%22%20stroke-width%3D%227%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M23%20185V390M277%20185V390M0%20270H300%22%20stroke%3D%22%23573d2b%22%20stroke-width%3D%2213%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M112%20235Q150%20185%20188%20235V312H112Z%22%20fill%3D%22%2318251f%22%20stroke%3D%22%23d5b875%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M128%20238Q150%20210%20172%20238V300H128Z%22%20fill%3D%22url%28%23glow%29%22%20opacity%3D%22.75%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M38%20205H92V265H38ZM208%20205H262V265H208Z%22%20fill%3D%22%231b2921%22%20stroke%3D%22%23d7bd80%22%20stroke-width%3D%226%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M65%20205V265M38%20235H92M235%20205V265M208%20235H262%22%20stroke%3D%22%23d7bd80%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M24%20142H276M48%20113H252M77%2084H223%22%20stroke%3D%22%23ab8b62%22%20stroke-width%3D%225%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C%21--%20Main%20guild%20hall%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%28420%20215%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%20230L190%2055%20380%20230V510H0Z%22%20fill%3D%22url%28%23stone%29%22%20stroke%3D%22%23e0c58a%22%20stroke-width%3D%2210%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M-28%20238L190%2010%20408%20238L375%20260%20190%2070%205%20260Z%22%20fill%3D%22url%28%23roof%29%22%20stroke%3D%22%23d1af73%22%20stroke-width%3D%229%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M65%20225V510M315%20225V510M0%20345H380%22%20stroke%3D%22%2362452e%22%20stroke-width%3D%2216%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M138%20510V355Q190%20270%20242%20355V510Z%22%20fill%3D%22%23101d18%22%20stroke%3D%22%23d7bd80%22%20stroke-width%3D%2210%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M157%20504V357Q190%20315%20223%20357V504Z%22%20fill%3D%22url%28%23glow%29%22%20opacity%3D%22.65%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M75%20270Q110%20210%20145%20270V330H75Z%22%20fill%3D%22%2317251e%22%20stroke%3D%22%23d9bd80%22%20stroke-width%3D%227%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M235%20270Q270%20210%20305%20270V330H235Z%22%20fill%3D%22%2317251e%22%20stroke%3D%22%23d9bd80%22%20stroke-width%3D%227%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M110%20270V330M75%20300H145M270%20270V330M235%20300H305%22%20stroke%3D%22%23d9bd80%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M190%2010V-45M166%20-20H214%22%20stroke%3D%22%23e3c783%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M25%20215H355M55%20170H325M92%20125H288%22%20stroke%3D%22%23b18c60%22%20stroke-width%3D%226%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C%21--%20Right%20workshop%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%28850%20365%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0%20130L125%2025%20250%20130V355H0Z%22%20fill%3D%22url%28%23stone%29%22%20stroke%3D%22%23cdb47c%22%20stroke-width%3D%227%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M-22%20138L125%200%20272%20138L245%20158%20125%2043%205%20158Z%22%20fill%3D%22url%28%23roof%29%22%20stroke%3D%22%23b99a69%22%20stroke-width%3D%227%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M20%20155V355M230%20155V355M0%20260H250%22%20stroke%3D%22%23573d2b%22%20stroke-width%3D%2212%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M82%20220Q125%20175%20168%20220V285H82Z%22%20fill%3D%22%2318251f%22%20stroke%3D%22%23d5b875%22%20stroke-width%3D%227%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M98%20225Q125%20198%20152%20225V276H98Z%22%20fill%3D%22url%28%23glow%29%22%20opacity%3D%22.7%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M34%20185H75V240H34ZM175%20185H216V240H175Z%22%20fill%3D%22%231b2921%22%20stroke%3D%22%23d7bd80%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cpath%20d%3D%22M0%20650Q300%20600%20600%20655T1200%20640V800H0Z%22%20fill%3D%22%2316291f%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M0%20720Q250%20665%20500%20710T1000%20700T1200%20690V800H0Z%22%20fill%3D%22%23203728%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23e4c77e%22%20opacity%3D%22.5%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22610%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22660%22%20r%3D%223%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22630%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%22930%22%20cy%3D%22680%22%20r%3D%223%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E') center / cover no-repeat,
+    #10251a;
+}
+.village-panel:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, transparent 20%, rgba(0,0,0,.43) 100%);
+}
+.village-card {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(145deg, rgba(22, 43, 29, .96), rgba(6, 17, 11, .96));
+}
+.village-building {
+  border-color: rgba(221, 193, 128, .56);
+  background: linear-gradient(145deg, rgba(49, 73, 48, .96), rgba(13, 31, 20, .96));
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 4px 12px rgba(0,0,0,.2);
+}
+.village-building:active {
+  filter: brightness(1.22);
+  transform: scale(.985);
+}
+.world-map-card {
+  border-color: rgba(226, 198, 129, .82);
+  box-shadow: 0 18px 55px rgba(0,0,0,.72);
+}
+.drop-message {
+  border-color: rgba(235, 207, 142, .85);
+  background: linear-gradient(145deg, rgba(26, 48, 32, .98), rgba(7, 17, 11, .98));
+  box-shadow: 0 8px 25px rgba(0,0,0,.5);
+}
+@media (max-width: 700px) {
+  .hero { left: 3%; width: 45%; }
+  .monster { right: 3%; width: 36%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
