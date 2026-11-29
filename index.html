@@ -750,6 +750,31 @@ h1{margin:0;color:#e0eadf;font-size:22px;letter-spacing:4px;font-weight:normal;t
 }
 
 </style>
+<style id="eket-sketch-hud">
+
+/* HUD rebuilt to match the supplied sketch: no cards, just name + red oval HP capsule */
+.player-health.combat-status.hud-unit,.enemy.combat-status.hud-unit{position:absolute!important;z-index:12!important;display:flex;flex-direction:column;gap:3px!important;width:auto!important;min-width:0!important;max-width:42vw!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important}
+.player-health.combat-status.hud-unit{top:calc(100% - 17% - 53% - 39px)!important;left:7%!important;right:auto!important;bottom:auto!important;align-items:flex-start!important}
+.enemy.combat-status.hud-unit{top:calc(100% - 17% - 35% - 37px)!important;right:7%!important;left:auto!important;bottom:auto!important;align-items:flex-end!important}
+.hud-name{max-width:100%;padding:0 4px;color:rgba(255,249,230,.93);font:10px/1.1 Georgia,serif;text-shadow:0 1px 3px #000,0 0 7px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-pill{position:relative;display:flex;align-items:center;gap:4px;width:clamp(104px,30vw,150px);height:27px;padding:3px 4px;overflow:hidden;border:1px solid rgba(32,23,12,.9);border-radius:999px;background:rgba(108,20,20,.48);box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.25)}
+.hud-level{position:relative;z-index:2;display:flex;flex:0 0 25px;height:20px;flex-direction:column;align-items:center;justify-content:center;border:1px solid #987326;border-radius:999px;color:#47340c;background:linear-gradient(#fff0a1,#dfb942);box-shadow:0 1px 3px #0007;line-height:1}
+.hud-level small{font-size:6px;line-height:6px}.hud-level b{font-size:9px;line-height:10px}
+.hud-track{position:relative;display:block;flex:1;min-width:8px;height:14px;overflow:hidden;border-radius:99px;background:rgba(37,6,9,.56)}
+.hud-track span{position:absolute;inset:0 auto 0 0;width:100%;border-radius:99px;background:linear-gradient(180deg,#ff8070,#e83b32 52%,#b51f2b);box-shadow:inset 0 1px #ffffff55,0 0 5px #ff393955;transition:width .25s}
+.hud-value{position:relative;z-index:2;flex:0 0 auto;min-width:22px;color:#fff4e8;font:bold 10px Georgia,serif;text-align:center;text-shadow:0 1px 2px #000;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud-unit.hud-hidden{display:none!important}.enemy-armor{display:none!important}
+.settings-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 6px;padding:13px 12px;border:1px solid #d5c18a55;border-radius:11px;background:#ffffff09}
+.settings-toggle-row>span{display:flex;flex-direction:column;gap:4px}.settings-toggle-row>span b{color:#f0dfb3;font-size:13px;font-weight:normal}.settings-toggle-row>span small{color:#aebdae;font-size:10px}
+.hud-switch{position:relative;display:block;flex:0 0 46px;width:46px;height:26px}.hud-switch input{position:absolute;width:1px;height:1px;opacity:0}
+.hud-switch-track{position:absolute;inset:0;border:1px solid #ffffff33;border-radius:30px;background:#27342c;transition:.2s}
+.hud-switch-track:before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#e5e0d1;box-shadow:0 1px 4px #0008;transition:transform .2s}
+.hud-switch input:checked+.hud-switch-track{background:#668f57;border-color:#c5d5a0}.hud-switch input:checked+.hud-switch-track:before{transform:translateX(20px);background:#fff3c8}
+.hud-switch input:focus-visible+.hud-switch-track{outline:2px solid #e7ce8c;outline-offset:3px}
+@media(max-width:390px){.player-health.combat-status.hud-unit{left:6%!important}.enemy.combat-status.hud-unit{right:6%!important}.hud-pill{width:clamp(100px,30vw,124px);height:25px;padding:2px 4px}.hud-level{flex-basis:23px;height:19px}.hud-track{height:13px}.hud-value{font-size:9px;min-width:19px}.hud-name{font-size:9px}}
+@media(max-height:700px){.player-health.combat-status.hud-unit{top:calc(100% - 20% - 47% - 34px)!important}.enemy.combat-status.hud-unit{top:calc(100% - 20% - 31% - 33px)!important}}
+
+</style>
 </head>
 <body>
 
@@ -796,9 +821,13 @@ h1{margin:0;color:#e0eadf;font-size:22px;letter-spacing:4px;font-weight:normal;t
 <div class="stat">УРОВЕНЬ<b id="level">1</b></div>
 <div class="stat">ОПЫТ<b id="xp">0 / 50</b></div>
 </div>
-<div class="player-health combat-status">
-<div class="health-title"><span class="status-level"><b id="playerNickname">Игрок</b> · ур. <b id="playerLevel">1</b></span><span id="playerHP">100 / 100 HP</span></div>
-<div class="player-bar"><span id="playerBar"></span></div>
+<div class="player-health combat-status hud-unit" id="playerHud">
+ <div class="hud-name" id="playerNickname">Игрок</div>
+ <div class="hud-pill player-pill">
+  <span class="hud-level"><small>УР.</small><b id="playerLevel">1</b></span>
+  <div class="hud-track"><span id="playerBar"></span></div>
+  <span class="hud-value" id="playerHP">100</span>
+ </div>
 </div>
 <div class="hero"><img class="hero-idle" id="heroImage" src="./eket-hero.png" alt="Герой Eket"></div>
 <img class="monster" id="monster" src="./forest-slime.png" alt="Лесной слизень">
@@ -811,11 +840,13 @@ h1{margin:0;color:#e0eadf;font-size:22px;letter-spacing:4px;font-weight:normal;t
  <div class="verdict-visual" id="verdictVisual"></div>
 </div>
 <div class="stun-stars" id="stunStars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
-<div class="enemy combat-status">
-<div class="enemy-heading"><b id="enemyName">Лесной слизень</b><span class="status-level">УР. <b id="enemyLevel">1</b></span></div>
-<div class="bar"><span id="enemyBar"></span></div>
-<div id="enemyHP">20 / 20 HP</div>
-
+<div class="enemy combat-status hud-unit" id="enemyHud">
+ <div class="hud-name" id="enemyName">Лесной слизень</div>
+ <div class="hud-pill enemy-pill">
+  <div class="hud-track"><span id="enemyBar"></span></div>
+  <span class="hud-value" id="enemyHP">20</span>
+  <span class="hud-level"><small>УР.</small><b id="enemyLevel">1</b></span>
+ </div>
 </div>
 <div class="drop-message" id="dropMessage"></div>
 <div class="note" id="battleNote">Нажимай на противника, чтобы атаковать</div>
@@ -854,7 +885,13 @@ h1{margin:0;color:#e0eadf;font-size:22px;letter-spacing:4px;font-weight:normal;t
 <div class="panel hidden" id="settingsPanel">
  <div class="panel-card settings-card">
   <div class="panel-title"><span class="settings-title-icon">⚙</span> НАСТРОЙКИ</div>
-  <div class="panel-subtitle">Дополнительные параметры игры появятся здесь.</div>
+  <div class="settings-toggle-row">
+   <span><b>Скрыть HUD</b><small>Скрывает имена и полоски здоровья</small></span>
+   <label class="hud-switch" aria-label="Скрыть HUD">
+    <input id="hideHudToggle" type="checkbox" onchange="setHudHidden(this.checked)">
+    <span class="hud-switch-track"></span>
+   </label>
+  </div>
   <button class="close-button" onclick="closeSettings()">ЗАКРЫТЬ</button>
  </div>
 </div>
@@ -1017,8 +1054,19 @@ function closeMainMenu(){document.getElementById("mainMenu").classList.add("hidd
 function openSettings(){
  if(!authReady)return;
  document.getElementById("settingsPanel").classList.remove("hidden");
+ const toggle=document.getElementById("hideHudToggle");if(toggle)toggle.checked=document.querySelectorAll(".hud-unit.hud-hidden").length>0;
 }
 function closeSettings(){document.getElementById("settingsPanel").classList.add("hidden")}
+const HUD_VISIBILITY_KEY="eket-clicker-hide-hud";
+function setHudHidden(hidden){
+ document.querySelectorAll(".hud-unit").forEach(el=>el.classList.toggle("hud-hidden",!!hidden));
+ try{localStorage.setItem(HUD_VISIBILITY_KEY,hidden?"1":"0")}catch(error){}
+ const toggle=document.getElementById("hideHudToggle");if(toggle)toggle.checked=!!hidden;
+}
+function loadHudVisibility(){
+ let hidden=false;try{hidden=localStorage.getItem(HUD_VISIBILITY_KEY)==="1"}catch(error){}
+ setHudHidden(hidden);
+}
 function menuOpenMap(){closeMainMenu();openWorldMap()}
 function menuOpenStats(){closeMainMenu();openStats()}
 function showComingSoon(section){closeMainMenu();showDropMessage(section+": скоро появится в игре!")}
@@ -1760,9 +1808,9 @@ function render(){
  document.getElementById("playerLevel").textContent=level;
  document.getElementById("xp").textContent=xp+" / "+(level*50);
  document.getElementById("enemyLevel").textContent=level;
- document.getElementById("enemyHP").textContent=monsterHP+" / "+maxMonsterHP+" HP";
+ document.getElementById("enemyHP").textContent=monsterHP;
  document.getElementById("enemyBar").style.width=Math.max(0,monsterHP/maxMonsterHP*100)+"%";
- document.getElementById("playerHP").textContent=playerHP+" / "+effective.maxPlayerHP+" HP";
+ document.getElementById("playerHP").textContent=playerHP;
  document.getElementById("playerBar").style.width=Math.max(0,playerHP/effective.maxPlayerHP*100)+"%";
  renderStatPanel();
  updateSkillButtons();
@@ -2064,6 +2112,7 @@ function playerDeath(){
 setInterval(updateSkillButtons,250);
 
 /* Первоначальная загрузка */
+loadHudVisibility();
 updateLocationVisuals();
 render();
 </script>
